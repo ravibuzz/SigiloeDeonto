@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz Interativo: Sigilo Médico e Deontologia</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f0f4f8;
+        }
+        .quiz-option {
+            transition: all 0.2s ease-in-out;
+        }
+        .quiz-option:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        .correct-answer {
+            background-color: #d1fae5 !important;
+            border-color: #10b981 !important;
+            color: #065f46;
+        }
+        .incorrect-answer {
+            background-color: #fee2e2 !important;
+            border-color: #ef4444 !important;
+            color: #991b1b;
+        }
+        .commentary {
+            border-left-width: 4px;
+        }
+        .commentary-correct {
+            border-color: #10b981;
+            background-color: #f0fdf4;
+        }
+        .commentary-incorrect {
+            border-color: #f87171;
+            background-color: #fef2f2;
+        }
+    </style>
+</head>
+<body class="antialiased text-slate-800">
+
+    <div class="min-h-screen bg-slate-100 flex flex-col items-center p-4 sm:p-6 lg:p-8">
+        <div class="w-full max-w-4xl mx-auto">
+            <header class="text-center mb-8">
+                <h1 class="text-3xl sm:text-4xl font-bold text-slate-900">Quiz: Sigilo Médico e Deontologia</h1>
+                <p class="mt-2 text-lg text-slate-600">Teste seus conhecimentos em nível superior.</p>
+            </header>
+
+            <main id="quiz-container" class="space-y-8">
+                <!-- As questões do quiz serão inseridas aqui pelo JavaScript -->
+            </main>
+        </div>
+    </div>
+
+    <script>
+        const quizData = [
+            // Categoria: Sigilo Médico
+            {
+                category: "Sigilo Médico",
+                question: "Um psiquiatra atende um adolescente de 16 anos, com plena capacidade de discernimento, que revela durante a consulta ter ideias suicidas e um plano estruturado para executá-lo. O paciente, contudo, proíbe veementemente o médico de compartilhar essa informação com seus pais, ameaçando abandonar o tratamento caso o faça. De acordo com o Código de Ética Médica, qual a conduta correta a ser adotada pelo profissional?",
+                options: [
+                    { id: 'a', text: 'Manter o sigilo absoluto, conforme o desejo do paciente, pois o Art. 74 do CEM protege o sigilo de menores com capacidade de discernimento, mesmo perante os pais.' },
+                    { id: 'b', text: 'Comunicar imediatamente os pais sobre o risco, pois a quebra do sigilo se justifica pela justa causa, mas sem a necessidade de consentimento do paciente, já que a situação não se enquadra no Art. 74 do CEM por se tratar de risco à própria vida.' },
+                    { id: 'c', text: 'Revelar o sigilo aos responsáveis legais, pois o Art. 74 do CEM permite a quebra da confidencialidade quando o silêncio puder causar dano ao paciente, configurando uma exceção ao sigilo do menor maduro.' },
+                    { id: 'd', text: 'Solicitar uma autorização judicial para a quebra do sigilo, uma vez que a recusa do paciente e a gravidade da situação criam um conflito ético que só pode ser resolvido por uma instância superior, conforme o princípio da prudência.' }
+                ],
+                correct: 'c',
+                commentaries: {
+                    a: "Incorreta. O sigilo do menor maduro, previsto no Art. 74 do CEM, não é absoluto. Ele pode e deve ser quebrado quando o silêncio implicar em dano ao próprio paciente, como no caso de um risco iminente de suicídio.",
+                    b: "Incorreta. A situação se enquadra precisamente na exceção prevista pelo Art. 74 do CEM. A justificativa não é uma 'justa causa' genérica, mas a exceção específica da norma que trata do sigilo do adolescente: a prevenção de dano ao paciente.",
+                    c: "Correta. O Art. 74 do Código de Ética Médica (CEM), ao mesmo tempo que protege o sigilo do menor com discernimento, estabelece a exceção crucial: 'salvo se o silêncio causar dano ao paciente'. Um plano suicida estruturado é a definição de risco iminente de dano, o que torna a comunicação aos responsáveis um dever ético para proteger a vida do adolescente.",
+                    d: "Incorreta. A norma ética é clara e não exige intermediação judicial neste caso. A urgência da situação e a previsão expressa no Código de Ética Médica dão ao médico o respaldo necessário para agir imediatamente a fim de proteger o paciente."
+                }
+            },
+            {
+                category: "Sigilo Médico",
+                question: "Um médico do trabalho, durante exame demissional, descobre que um piloto de avião comercial desenvolveu uma condição neurológica grave e progressiva que, segundo a literatura científica, pode causar síncopes súbitas e imprevisíveis. O piloto, ciente do diagnóstico, informa que continuará a trabalhar até ser formalmente desligado da empresa, dentro de duas semanas, e exige sigilo sobre sua condição. Qual a atitude eticamente correta do médico?",
+                options: [
+                    { id: 'a', text: 'Respeitar o sigilo profissional, pois a informação foi obtida no exercício da profissão e a revelação só poderia ocorrer com o consentimento por escrito do paciente, conforme o Art. 73 do CEM.' },
+                    { id: 'b', text: 'Comunicar a companhia aérea e a Agência Nacional de Aviação Civil (ANAC), configurando uma quebra de sigilo por "motivo justo", para proteger a vida de terceiros (tripulação e passageiros) de um risco iminente e concreto.' },
+                    { id: 'c', text: 'Fornecer à empresa apenas a declaração de óbito caso ocorra um acidente, pois o Art. 77 do CEM veda o fornecimento de informações a seguradoras ou empresas sem o consentimento do representante legal.' },
+                    { id: 'd', text: 'Informar o fato ao Conselho Regional de Medicina, com discrição e fundamento, para que o órgão tome as medidas cabíveis, mantendo o sigilo perante a empresa e autoridades, conforme o preâmbulo do Código.' }
+                ],
+                correct: 'b',
+                commentaries: {
+                    a: "Incorreta. O sigilo médico não é absoluto. Ele é relativizado diante de 'motivo justo' ou 'dever legal'. A proteção da vida de centenas de pessoas se sobrepõe ao direito de sigilo individual do paciente neste caso.",
+                    b: "Correta. A situação configura um clássico exemplo de 'motivo justo' para a quebra do sigilo. O risco iminente, grave e concreto à vida de terceiros (passageiros e tripulação) justifica plenamente a comunicação às autoridades competentes para que o piloto seja impedido de voar. O Art. 76 do CEM também ampara essa conduta.",
+                    c: "Incorreta. O Art. 77 refere-se a informações após o óbito para fins de seguro e não tem relação com a prevenção de um desastre. A ética médica é primariamente preventiva e protetora da vida.",
+                    d: "Incorreta. Embora comunicar infrações ao CRM seja um dever, a urgência da situação exige uma atitude imediata para evitar a catástrofe. Apenas comunicar o CRM seria uma medida lenta e ineficaz para o risco iminente."
+                }
+            },
+            {
+                category: "Sigilo Médico",
+                question: "Uma paciente de 22 anos, vítima de estupro, procura um hospital com quadro de abortamento em curso. A médica que a atende realiza os procedimentos necessários para salvar a vida da paciente. Após a estabilização do quadro, um agente policial comparece à unidade de saúde e, sem apresentar mandado judicial, solicita à médica acesso ao prontuário para investigar a prática de aborto ilegal. Qual a conduta adequada da médica?",
+                options: [
+                    { id: 'a', text: 'Entregar o prontuário à autoridade policial, pois o aborto é crime no Brasil e a notificação de um ilícito penal se enquadra no "dever legal" de quebra de sigilo.' },
+                    { id: 'b', text: 'Negar o acesso ao prontuário, mantendo o sigilo profissional, pois não há ordem judicial, risco iminente a terceiros ou consentimento da paciente. A obrigação de sigilo se sobrepõe à suspeita de um crime confessado em contexto médico.' },
+                    { id: 'c', text: 'Entregar o prontuário, pois a médica pode ser considerada cúmplice do crime de aborto se não colaborar com a investigação policial, o que configuraria uma justa causa para a quebra do sigilo.' },
+                    { id: 'd', text: 'Comunicar o fato ao diretor clínico do hospital para que ele decida sobre a liberação do prontuário, eximindo-se da responsabilidade pessoal pela decisão, conforme as normas de hierarquia institucional.' }
+                ],
+                correct: 'b',
+                commentaries: {
+                    a: "Incorreta. Não há 'dever legal' para o médico notificar a autoridade policial sobre a suspeita de aborto provocado. A relação de confiança médico-paciente é o pilar do atendimento, e a denúncia compulsória afastaria pacientes do serviço de saúde, gerando mais mortes e complicações.",
+                    b: "Correta. A base da relação médico-paciente é a confiança. A médica não pode se tornar uma delatora de sua paciente. A ausência de ordem judicial, risco a terceiros ou consentimento da paciente torna a manutenção do sigilo um dever ético e legal. Jurisprudência do STJ reforça que provas obtidas por quebra de sigilo médico nesses casos são ilícitas.",
+                    c: "Incorreta. A médica, ao prestar o cuidado necessário, está cumprindo seu dever profissional. O sigilo sobre a informação obtida nesse contexto não configura cumplicidade, mas sim o exercício regular da profissão médica.",
+                    d: "Incorreta. A responsabilidade pela guarda do sigilo é pessoal e intransferível. Delegar a decisão ao diretor clínico não exime a médica da responsabilidade pela quebra indevida do sigilo, caso ela ocorra."
+                }
+            },
+            {
+                category: "Sigilo Médico",
+                question: "Um médico está movendo uma ação judicial de cobrança de honorários contra um ex-paciente. Para comprovar a realização dos procedimentos e justificar os valores cobrados, o advogado do médico sugere anexar ao processo cópias do prontuário, incluindo laudos e descrições detalhadas das consultas. Com base no Código de Ética Médica, essa conduta é:",
+                options: [
+                    { id: 'a', text: 'Permitida, desde que o médico oculte os dados de identificação do paciente, utilizando o caso clínico de forma anônima para comprovar o serviço prestado.' },
+                    { id: 'b', text: 'Vedada, pois o Art. 79 do CEM proíbe expressamente a exposição de informações do paciente em processos de cobrança, mesmo que o objetivo seja a defesa dos honorários médicos.' },
+                    { id: 'c', text: 'Permitida, pois o direito à própria defesa do médico em um processo judicial configura uma das exceções para a liberação de cópias do prontuário, conforme o Art. 89.' },
+                    { id: 'd', text: 'Vedada, a menos que o paciente autorize por escrito o uso do prontuário no processo, transformando a quebra de sigilo em um ato consentido, de acordo com o Art. 73.' }
+                ],
+                correct: 'b',
+                commentaries: {
+                    a: "Incorreta. O Art. 79 não prevê a possibilidade de uso anônimo das informações em cobrança judicial. A vedação é à exposição das informações do paciente, o que aconteceria mesmo que se tentasse anonimizar.",
+                    b: "Correta. O Art. 79 do Código de Ética Médica é explícito e taxativo: 'É vedado ao médico: (...) expor informações de pacientes em cobrança judicial ou extrajudicial de honorários'. O médico deve usar outros meios de prova (contratos, testemunhas, etc.) para a cobrança.",
+                    c: "Incorreta. A exceção do Art. 89 (liberar cópias do prontuário para a própria defesa) aplica-se quando o médico está sendo processado pelo paciente (ex: por suposto erro médico), e não quando o médico é o autor da ação de cobrança. São situações jurídicas distintas.",
+                    d: "Incorreta. Neste caso específico, a norma do Art. 79 é mais restritiva que a regra geral do consentimento. A vedação visa proteger a parte mais vulnerável (paciente) de constrangimento em uma disputa financeira, sendo uma proibição absoluta."
+                }
+            },
+            {
+                category: "Sigilo Médico",
+                question: "Um médico perito é nomeado pelo juiz para avaliar a condição de saúde de um indivíduo em um processo previdenciário. Após a avaliação, a empresa onde o indivíduo trabalhava solicita ao perito uma cópia do laudo para fins administrativos internos. O perito:",
+                options: [
+                    { id: 'a', text: 'Pode fornecer o laudo, pois o documento foi gerado em um contexto judicial, tornando-o público e passível de compartilhamento com partes interessadas.' },
+                    { id: 'b', text: 'Deve negar o fornecimento à empresa, pois sua obrigação de sigilo se estende às informações obtidas na perícia, e a liberação de cópias do prontuário (ou laudo derivado dele) só pode ocorrer por ordem judicial, para sua própria defesa ou com autorização do paciente.' },
+                    { id: 'c', text: 'Deve orientar seus alunos e auxiliares sobre o sigilo, mas pode fornecer o laudo à empresa, desde que comunique o fato ao Conselho Regional de Medicina.' },
+                    { id: 'd', text: 'Pode fornecer o laudo à empresa, pois o Art. 76 do CEM permite a quebra de sigilo em exames de trabalhadores quando há risco à saúde da comunidade, o que pode ser presumido em processos previdenciários.' }
+                ],
+                correct: 'b',
+                commentaries: {
+                    a: "Incorreta. O fato de o laudo ser parte de um processo judicial não o torna de acesso público irrestrito. As informações de saúde contidas nele continuam protegidas pelo sigilo, e seu acesso é restrito às partes do processo e ao juízo.",
+                    b: "Correta. A função pericial não isenta o médico do dever de sigilo. O laudo pericial contém informações sigilosas e só pode ser compartilhado com terceiros (como a ex-empregadora) mediante uma das três exceções clássicas: autorização do paciente, determinação legal (ordem do juiz) ou para a própria defesa do médico.",
+                    c: "Incorreta. O dever de orientação (Art. 78) é uma obrigação distinta e não justifica a quebra de sigilo. Comunicar ao CRM não valida uma infração ética já cometida.",
+                    d: "Incorreta. O Art. 76 aplica-se a situações de risco concreto à saúde pública ou dos demais trabalhadores (como uma doença contagiosa), o que não se presume em um laudo para fins previdenciários, que geralmente trata de incapacidade individual."
+                }
+            },
+            // Categoria: Deontologia Médica
+            {
+                category: "Deontologia Médica",
+                question: "Um médico plantonista de um hospital público é orientado pela direção da unidade a prescrever um medicamento 'X' para todos os pacientes com determinada patologia, alegando ser uma diretriz de padronização para corte de custos, mesmo que o medicamento 'Y', cientificamente mais indicado para certos casos, esteja disponível no estoque. O médico, ao se deparar com um paciente que se beneficiaria claramente do medicamento 'Y', se recusa a seguir a diretriz. Sua conduta está amparada em qual princípio fundamental da medicina?",
+                options: [
+                    { id: 'a', text: 'No princípio de que o médico será solidário com os movimentos de defesa da dignidade profissional por remuneração digna e justa.' },
+                    { id: 'b', text: 'No princípio de que nenhuma disposição regimental de uma instituição pode limitar a escolha do médico pelos meios cientificamente reconhecidos para diagnóstico e tratamento, salvo em benefício do paciente.' },
+                    { id: 'c', text: 'No princípio de que o médico deve empenhar-se para melhorar os padrões dos serviços médicos e assumir responsabilidade em relação à saúde pública e à legislação.' },
+                    { id: 'd', text: 'No princípio de que o alvo de toda a atenção do médico é a saúde do ser humano, devendo agir com o máximo de zelo, mas respeitando as normas da instituição onde trabalha.' }
+                ],
+                correct: 'b',
+                commentaries: {
+                    a: "Incorreta. Este princípio diz respeito à luta por melhores condições de trabalho e remuneração, não se aplicando diretamente à autonomia técnica do ato de prescrever.",
+                    b: "Correta. Este princípio (XXI dos Princípios Fundamentais do CEM) é o pilar da autonomia profissional. Ele assegura que a decisão técnica do médico, baseada na ciência e no melhor interesse do paciente, não pode ser subjugada por regras administrativas, financeiras ou regimentais da instituição.",
+                    c: "Incorreta. Embora o médico tenha responsabilidades com a saúde pública, sua obrigação primária no ato clínico é com o bem-estar do paciente individual, utilizando o melhor tratamento disponível, e não seguindo um padrão que pode ser prejudicial.",
+                    d: "Incorreta. Esta alternativa é capciosa. O médico deve agir com o máximo de zelo, e isso implica justamente em NÃO seguir uma norma institucional que prejudique seu paciente. A autonomia profissional prevalece sobre a norma administrativa neste caso."
+                }
+            },
+            {
+                category: "Deontologia Médica",
+                question: "De acordo com a Lei n. 3.268/57, que dispõe sobre os Conselhos de Medicina, e o Código de Ética Médica (Resolução CFM n. 2.217/18), assinale a alternativa que descreve corretamente as atribuições e penalidades.",
+                options: [
+                    { id: 'a', text: 'Compete aos Conselhos Regionais de Medicina (CRMs) votar e alterar o Código de Deontologia Médica, aplicando penalidades que incluem advertência, censura, suspensão, cassação e multa.' },
+                    { id: 'b', text: 'O Conselho Federal de Medicina (CFM) é o órgão responsável por fiscalizar diretamente o exercício da profissão em cada estado e julgar as questões éticas em primeira instância.' },
+                    { id: 'c', text: 'As penalidades disciplinares aplicáveis pelos CRMs incluem advertência confidencial, censura pública em publicação oficial, suspensão do exercício profissional por até 60 dias e cassação, que deve ser homologada pelo CFM.' },
+                    { id: 'd', text: 'Compete ao Conselho Federal de Medicina (CFM) votar e alterar o Código de Deontologia, enquanto os Conselhos Regionais (CRMs) fiscalizam a profissão, julgam infrações éticas e aplicam penalidades como advertência, censura, suspensão e cassação.' }
+                ],
+                correct: 'd',
+                commentaries: {
+                    a: "Incorreta. A atribuição de votar e alterar o Código de Ética é do CFM, não dos CRMs. Além disso, a multa não é uma penalidade disciplinar prevista na Lei n. 3.268/57.",
+                    b: "Incorreta. A fiscalização direta e o julgamento em primeira instância são atribuições dos CRMs. O CFM atua como instância recursal (segunda instância).",
+                    c: "Incorreta. O prazo máximo para a pena de suspensão do exercício profissional é de 30 dias, e não 60, conforme o Art. 22 da Lei n. 3.268/57.",
+                    d: "Correta. Esta alternativa descreve perfeitamente a divisão de competências: o CFM é o órgão normativo central (cria o Código) e recursal, enquanto os CRMs são os órgãos executivos e judicantes de primeira instância, fiscalizando e aplicando as penalidades previstas em lei."
+                }
+            },
+            {
+                category: "Deontologia Médica",
+                question: "O Código de Ética Médica é estruturado em princípios fundamentais, normas diceológicas (direitos) e normas deontológicas (obrigações). A violação de qual desses componentes sujeita diretamente o médico às penalidades disciplinares previstas em lei?",
+                options: [
+                    { id: 'a', text: 'A transgressão dos princípios fundamentais, pois eles contêm a base filosófica da profissão e sua violação é considerada a infração mais grave.' },
+                    { id: 'b', text: 'A transgressão das normas deontológicas, que são as obrigações e deveres impostos ao médico, cuja inobservância caracteriza a infração ética passível de punição.' },
+                    { id: 'c', text: 'A transgressão das normas diceológicas, pois ao violar um direito de outro colega, o médico comete uma falta ética que deve ser punida pelo CRM.' },
+                    { id: 'd', text: 'Qualquer transgressão, seja a um princípio, direito ou dever, gera automaticamente um processo ético-disciplinar com aplicação de penalidade, sem distinção da natureza da norma violada.' }
+                ],
+                correct: 'b',
+                commentaries: {
+                    a: "Incorreta. Os princípios fundamentais são a base axiológica e interpretativa do Código, mas não são normas punitivas em si. Uma conduta que fere um princípio geralmente também viola uma norma deontológica específica, e é esta que fundamenta a penalidade.",
+                    b: "Correta. O próprio Código, em seu preâmbulo e disposições gerais, afirma que 'A transgressão das normas deontológicas sujeitará os infratores às penas disciplinares previstas em lei'. As normas deontológicas (capítulos III a XIII) são os 117 artigos que estabelecem os deveres e vedações.",
+                    c: "Incorreta. As normas diceológicas (Capítulo II) são os direitos dos médicos. A violação de um direito de um colega implicaria, na verdade, no descumprimento de um dever (norma deontológica) para com ele, como o de respeito ou de não concorrência desleal.",
+                    d: "Incorreta. Existe uma distinção técnica clara. A infração ética é caracterizada pelo descumprimento de uma norma deontológica (um dever), e não diretamente pela violação de um princípio ou de uma norma diceológica (um direito)."
+                }
+            },
+            {
+                category: "Deontologia Médica",
+                question: "Um médico, sentindo-se esgotado com as condições de trabalho de seu plantão em uma emergência superlotada e sem recursos adequados, decide abandonar o posto antes do final de seu turno e sem que um substituto tenha chegado. Qual princípio fundamental do exercício da medicina ele viola diretamente com essa atitude?",
+                options: [
+                    { id: 'a', text: 'O princípio da autonomia, que lhe garante o direito de não ser obrigado a prestar serviços que contrariem sua consciência.' },
+                    { id: 'b', text: 'O princípio que veda a exploração do trabalho do médico por terceiros com objetivos de lucro ou finalidade política.' },
+                    { id: 'c', text: 'O princípio da autonomia, que, embora permita a recusa ao atendimento, a excepciona em situações de urgência ou emergência ou quando a recusa possa trazer danos ao paciente.' },
+                    { id: 'd', text: 'O princípio que afirma que a medicina não pode, em nenhuma circunstância, ser exercida como comércio.' }
+                ],
+                correct: 'c',
+                commentaries: {
+                    a: "Incorreta. Esta alternativa cita a regra geral do princípio da autonomia (Art. VII), mas omite a exceção, que é justamente o que se aplica à situação de emergência, tornando a conduta do médico antiética.",
+                    b: "Incorreta. As más condições de trabalho podem ser uma forma de exploração, mas o ato de abandonar o plantão fere diretamente o dever de assistência, não o princípio que veda a exploração.",
+                    c: "Correta. O Art. VII dos Princípios Fundamentais estabelece o direito à recusa, mas ressalva as situações de 'ausência de outro médico, em caso de urgência ou emergência, ou quando sua recusa possa trazer danos à saúde do paciente'. Abandonar um plantão de emergência é a violação clara desta exceção, caracterizando infração ética grave.",
+                    d: "Incorreta. O abandono de plantão não está diretamente relacionado à vedação da prática da medicina como comércio, mas sim ao dever de continuidade do cuidado em situações de risco."
+                }
+            },
+            {
+                category: "Deontologia Médica",
+                question: "Sobre a interpretação e a estrutura do Código de Ética Médica, é correto afirmar que:",
+                options: [
+                    { id: 'a', text: 'A relação médico-paciente é, inequivocamente, caracterizada como uma relação de consumo, sujeitando o médico ao Código de Defesa do Consumidor em todas as circunstâncias.' },
+                    { id: 'b', text: 'A fiscalização do cumprimento das normas do Código é atribuição exclusiva das comissões de ética dos hospitais e dos Conselhos de Medicina, isentando os médicos individualmente dessa responsabilidade.' },
+                    { id: 'c', text: 'A comunicação via WhatsApp entre médico e paciente, por ser um meio informal, não pode ser configurada como ato médico, não gerando, portanto, responsabilidade profissional.' },
+                    { id: 'd', text: 'Os princípios fundamentais, embora não gerem penalidades diretas, servem de base para a criação e interpretação das normas deontológicas, cuja transgressão é passível de sanção disciplinar.' }
+                ],
+                correct: 'd',
+                commentaries: {
+                    a: "Incorreta. O próprio CEM, no princípio XXIV, afirma que a natureza da atuação médica 'não caracteriza relação de consumo'. Embora juridicamente seja um tema controverso e muitas vezes a justiça comum aplique o CDC, do ponto de vista ético, a afirmação do código é contrária.",
+                    b: "Incorreta. O preâmbulo do CEM é claro ao afirmar que a fiscalização é atribuição dos Conselhos, das comissões de ética e 'dos médicos em geral', que devem comunicar as infrações de que tiverem conhecimento.",
+                    c: "Incorreta. Conforme o material de referência, 'Whatsapp pode configurar como ato médico, dependendo do contexto'. Orientações, prescrições ou decisões clínicas tomadas por este meio podem, sim, gerar responsabilidade ética e legal.",
+                    d: "Correta. Esta é a interpretação precisa da estrutura do código. Os princípios são as diretrizes mestras, o 'espírito' da norma. As normas deontológicas (os deveres) são a 'letra' da norma, e sua violação é que gera a sanção, sempre à luz da interpretação fornecida pelos princípios."
+                }
+            }
+        ];
+
+        const quizContainer = document.getElementById('quiz-container');
+
+        quizData.forEach((item, index) => {
+            // Criar o card da questão
+            const questionCard = document.createElement('div');
+            questionCard.className = 'bg-white rounded-xl shadow-md p-6';
+            questionCard.id = `question-${index}`;
+
+            // Criar o cabeçalho com categoria e número
+            const header = document.createElement('div');
+            header.className = 'flex justify-between items-center mb-4';
+            const categoryBadge = document.createElement('span');
+            categoryBadge.className = 'bg-blue-100 text-blue-800 text-sm font-medium mr-2 px-2.5 py-0.5 rounded-full';
+            categoryBadge.textContent = item.category;
+            const questionNumber = document.createElement('p');
+            questionNumber.className = 'text-slate-500 font-semibold';
+            questionNumber.textContent = `Questão ${index + 1} de ${quizData.length}`;
+            header.appendChild(categoryBadge);
+            header.appendChild(questionNumber);
+
+            // Criar o texto da questão
+            const questionText = document.createElement('p');
+            questionText.className = 'text-lg font-semibold text-slate-800 mb-5';
+            questionText.textContent = item.question;
+
+            // Criar o container das opções
+            const optionsContainer = document.createElement('div');
+            optionsContainer.className = 'space-y-3';
+            optionsContainer.id = `options-${index}`;
+
+            item.options.forEach(option => {
+                const optionButton = document.createElement('button');
+                optionButton.className = 'quiz-option w-full text-left p-4 border-2 border-slate-300 rounded-lg bg-slate-50 hover:bg-slate-200 hover:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-opacity-50';
+                optionButton.innerHTML = `<span class="font-bold mr-3">${option.id.toUpperCase()}.</span> ${option.text}`;
+                optionButton.onclick = () => selectAnswer(index, option.id);
+                optionsContainer.appendChild(optionButton);
+            });
+            
+            // Criar o container dos comentários (inicialmente oculto)
+            const commentariesContainer = document.createElement('div');
+            commentariesContainer.id = `commentaries-${index}`;
+            commentariesContainer.className = 'mt-6 space-y-4 hidden';
+
+            // Montar o card
+            questionCard.appendChild(header);
+            questionCard.appendChild(questionText);
+            questionCard.appendChild(optionsContainer);
+            questionCard.appendChild(commentariesContainer);
+
+            // Adicionar o card ao container principal
+            quizContainer.appendChild(questionCard);
+        });
+
+        function selectAnswer(questionIndex, selectedOptionId) {
+            const item = quizData[questionIndex];
+            const optionsContainer = document.getElementById(`options-${questionIndex}`);
+            const allOptions = optionsContainer.getElementsByTagName('button');
+            const commentariesContainer = document.getElementById(`commentaries-${questionIndex}`);
+
+            // Desabilitar todas as opções para evitar nova seleção
+            for (let btn of allOptions) {
+                btn.disabled = true;
+                btn.classList.remove('hover:bg-slate-200', 'hover:border-blue-500');
+                 btn.style.cursor = 'default';
+            }
+
+            // Aplicar estilos de certo/errado
+            for (let i = 0; i < allOptions.length; i++) {
+                const optionId = item.options[i].id;
+                const button = allOptions[i];
+                if (optionId === item.correct) {
+                    button.classList.add('correct-answer');
+                } else if (optionId === selectedOptionId) {
+                    button.classList.add('incorrect-answer');
+                }
+            }
+
+            // Gerar e mostrar os comentários
+            Object.keys(item.commentaries).forEach(optionKey => {
+                const isCorrect = optionKey === item.correct;
+                const commentaryBox = document.createElement('div');
+                commentaryBox.className = `commentary p-4 rounded-md ${isCorrect ? 'commentary-correct' : 'commentary-incorrect'}`;
+                
+                const commentaryTitle = document.createElement('h4');
+                commentaryTitle.className = 'font-bold text-md mb-1';
+                commentaryTitle.textContent = `Comentário da alternativa ${optionKey.toUpperCase()}: ${isCorrect ? 'Correta' : 'Incorreta'}`;
+
+                const commentaryText = document.createElement('p');
+                commentaryText.className = 'text-sm';
+                commentaryText.textContent = item.commentaries[optionKey];
+
+                commentaryBox.appendChild(commentaryTitle);
+                commentaryBox.appendChild(commentaryText);
+                commentariesContainer.appendChild(commentaryBox);
+            });
+            
+            commentariesContainer.classList.remove('hidden');
+        }
+    </script>
+
+</body>
+</html>
